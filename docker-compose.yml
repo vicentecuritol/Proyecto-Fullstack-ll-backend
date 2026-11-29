@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: restaura-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: restaura_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - restaura_data:/var/lib/mysql
+
+volumes:
+  restaura_data:
