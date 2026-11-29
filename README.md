@@ -23,9 +23,27 @@ Backend distribuido en **3 microservicios Spring Boot 3 (Java 17)** independient
 - Docker (para MySQL en puerto `3307`)
 
 ## Cómo ejecutarlo
-1. Levantar la base de datos MySQL en el puerto **3307**:
+
+### Opción A — Todo con Docker (recomendado para entrega EFT)
+1. Para levantar **MySQL (`3307`) y los 3 microservicios (`8081`, `8082`, `8083`)** en contenedores:
    ```powershell
-   docker compose up -d
+   docker compose up --build -d
+   ```
+   *(El script [db/init.sql](db/init.sql) crea automáticamente las 3 bases de datos al iniciar MySQL).*
+2. Para levantar **toda la solución Fullstack (BD + 3 microservicios + Frontend en `5173`)**, ejecuta desde la carpeta padre (`fullstack_miau`):
+   ```powershell
+   docker compose up --build -d
+   docker compose ps
+   ```
+3. Para detener los contenedores:
+   ```powershell
+   docker compose down
+   ```
+
+### Opción B — Desarrollo local (solo BD en Docker + Maven en host)
+1. Levantar solo la base de datos MySQL en el puerto **3307**:
+   ```powershell
+   docker compose up -d db
    ```
 2. Iniciar los 3 microservicios en paralelo (PowerShell):
    ```powershell
